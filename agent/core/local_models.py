@@ -21,6 +21,11 @@ LOCAL_MODEL_PROVIDERS: dict[str, dict[str, str]] = {
         "base_url_default": "http://localhost:8080",
         "api_key_env": "LLAMACPP_API_KEY",
     },
+    "claude-sdk/": {
+        "base_url_env": "CLAUDE_SDK_BASE_URL",
+        "base_url_default": "http://127.0.0.1:8002",
+        "api_key_env": "CLAUDE_SDK_API_KEY",
+    },
 }
 
 LOCAL_MODEL_PREFIXES = tuple(LOCAL_MODEL_PROVIDERS)

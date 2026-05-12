@@ -60,7 +60,7 @@ def is_valid_model_id(model_id: str) -> bool:
     Accepts:
       • anthropic/<model>
       • openai/<model>
-      • ollama/<model>, vllm/<model>, lm_studio/<model>, llamacpp/<model>
+      • ollama/<model>, vllm/<model>, lm_studio/<model>, llamacpp/<model>, claude-sdk/<model>
       • <org>/<model>[:<tag>]            (HF router; tag = provider or policy)
       • huggingface/<org>/<model>[:<tag>] (same, accepts legacy prefix)
 
@@ -175,7 +175,8 @@ def print_invalid_id(arg: str, console) -> None:
         "  • <org>/<model>[:tag]    (HF router — paste from huggingface.co)\n"
         "  • anthropic/<model>\n"
         "  • openai/<model>\n"
-        "  • ollama/<model> | vllm/<model> | lm_studio/<model> | llamacpp/<model>[/dim]"
+        "  • ollama/<model> | vllm/<model> | lm_studio/<model> | llamacpp/<model>\n"
+        "  • claude-sdk/<model>  (via local Claude Agent SDK shim)[/dim]"
     )
 
 

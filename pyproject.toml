@@ -29,6 +29,9 @@ dependencies = [
     "apscheduler>=3.10,<4",
     "pymongo>=4.17.0",
     "python-multipart>=0.0.20",
+    # Claude Agent SDK shim (claude-sdk/ provider).
+    # Pinned to highest version available pre 7-day uv quarantine; bump alongside ~/.config/uv/uv.toml.
+    "claude-agent-sdk>=0.1.68,<0.2",
 ]
 
 [project.optional-dependencies]
@@ -55,6 +58,7 @@ all = [
 
 [project.scripts]
 ml-intern = "agent.main:cli"
+claude-sdk-shim = "claude_sdk_shim.__main__:main"
 
 [build-system]
 requires = ["setuptools>=64"]
@@ -65,7 +69,7 @@ build-backend = "setuptools.build_meta"
 # runtime (resolves to <site-packages>/configs/cli_agent_config.json).
 # Without it, `uv tool install` / `pip install` produce a broken install
 # that imports fine but crashes at startup with FileNotFoundError.
-include = ["agent*", "configs"]
+include = ["agent*", "configs", "claude_sdk_shim*"]
 
 [tool.setuptools.package-data]
 configs = ["*.json"]
